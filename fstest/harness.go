@@ -63,7 +63,7 @@ func (h *TestHarness) Path(rel string) string {
 func (h *TestHarness) Write(rel string, data []byte) string {
 	h.t.Helper()
 	p := h.Path(rel)
-	if err := os.MkdirAll(filepath.Dir(p), fs.Mode0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(p), fs.Mode0755); err != nil { //nolint:gosec // G301: 0755 is the documented mode of a test's own tree
 		h.t.Fatalf("TestHarness.Write: MkdirAll: %v", err)
 	}
 	if err := fs.WriteFile(p, data); err != nil {
@@ -93,7 +93,7 @@ func (h *TestHarness) Read(rel string) []byte {
 func (h *TestHarness) Mkdir(rel string) string {
 	h.t.Helper()
 	p := h.Path(rel)
-	if err := os.MkdirAll(p, fs.Mode0755); err != nil {
+	if err := os.MkdirAll(p, fs.Mode0755); err != nil { //nolint:gosec // G301: 0755 is the documented mode of a test's own tree
 		h.t.Fatalf("TestHarness.Mkdir: %v", err)
 	}
 	return p
@@ -106,7 +106,7 @@ func (h *TestHarness) Mkdir(rel string) string {
 func (h *TestHarness) Symlink(rel, target string) string {
 	h.t.Helper()
 	p := h.Path(rel)
-	if err := os.MkdirAll(filepath.Dir(p), fs.Mode0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(p), fs.Mode0755); err != nil { //nolint:gosec // G301: 0755 is the documented mode of a test's own tree
 		h.t.Fatalf("TestHarness.Symlink: MkdirAll: %v", err)
 	}
 	if err := os.Symlink(target, p); err != nil {
